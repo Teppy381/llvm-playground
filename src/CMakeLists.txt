@@ -32,7 +32,7 @@ target_link_libraries(${PROJECT_NAME} SDL2::SDL2)
 # А custom command to generate textual LLVM IR for app.c
 add_custom_command(
     OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/app.ll
-    COMMAND ${CMAKE_C_COMPILER} -S -emit-llvm ${CMAKE_CURRENT_SOURCE_DIR}/app.c -o ${CMAKE_CURRENT_BINARY_DIR}/app.ll
+    COMMAND ${CMAKE_C_COMPILER} -O1 -S -emit-llvm ${CMAKE_CURRENT_SOURCE_DIR}/app.c -o ${CMAKE_CURRENT_BINARY_DIR}/app.ll
     DEPENDS app.c
     COMMENT "Generating LLVM IR for app.c"
 )
